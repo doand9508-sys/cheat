@@ -3,7 +3,6 @@
 //=============================================================================
 
 const scriptUrls = [
-    "../../cheat/init/import.js",
     "js/libs/pixi.js",
     "js/libs/pako.min.js",
     "js/libs/localforage.min.js",
@@ -15,7 +14,8 @@ const scriptUrls = [
     "js/rmmz_scenes.js",
     "js/rmmz_sprites.js",
     "js/rmmz_windows.js",
-    "js/plugins.js"
+    "js/plugins.js",
+    "js/plugins/Cheat_Menu.js"
 ];
 const effekseerWasmUrl = "js/libs/effekseer.wasm";
 
@@ -87,6 +87,7 @@ class Main {
         if (!document.getElementById("errorPrinter")) {
             const errorPrinter = document.createElement("div");
             errorPrinter.id = "errorPrinter";
+            errorPrinter.id = "errorPrinter";
             errorPrinter.innerHTML = this.makeErrorHtml(name, message);
             document.body.appendChild(errorPrinter);
         }
@@ -123,8 +124,6 @@ class Main {
     }
 
     isPathRandomized() {
-        // [Note] We cannot save the game properly when Gatekeeper Path
-        //   Randomization is in effect.
         return (
             Utils.isNwjs() &&
             process.mainModule.filename.startsWith("/private/var")
@@ -149,5 +148,3 @@ class Main {
 
 const main = new Main();
 main.run();
-
-//-----------------------------------------------------------------------------
